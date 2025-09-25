@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samuel AMOU - Développeur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .text-gradient {
+            background-image: linear-gradient(to right, #00A6FB, #005A8D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .tech-logo {
+            transition: transform 0.3s ease-in-out;
+        }
+        .tech-logo:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-200">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-950 bg-opacity-80 backdrop-blur-sm p-4 rounded-b-lg shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#accueil" class="text-xl font-bold text-gradient">Samuel AMOU</a>
+            <div class="space-x-4 hidden md:flex">
+                <a href="#about" class="hover:text-cyan-400 transition-colors">À propos</a>
+                <a href="#experience" class="hover:text-cyan-400 transition-colors">Expériences</a>
+                <a href="#skills" class="hover:text-cyan-400 transition-colors">Compétences</a>
+                <a href="#projects" class="hover:text-cyan-400 transition-colors">Projets</a>
+                <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-gray-200 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-x-0 top-16 z-40 bg-gray-900 p-4 rounded-b-lg shadow-lg md:hidden hidden">
+        <div class="flex flex-col space-y-4 text-center">
+            <a href="#about" class="block py-2 hover:text-cyan-400 transition-colors">À propos</a>
+            <a href="#experience" class="block py-2 hover:text-cyan-400 transition-colors">Expériences</a>
+            <a href="#skills" class="block py-2 hover:text-cyan-400 transition-colors">Compétences</a>
+            <a href="#projects" class="block py-2 hover:text-cyan-400 transition-colors">Projets</a>
+            <a href="#contact" class="block py-2 hover:text-cyan-400 transition-colors">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="min-h-screen flex items-center justify-center p-8 text-center pt-24">
+        <div class="flex flex-col md:flex-row items-center justify-center gap-10">
+            <div class="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-cyan-400 shadow-xl">
+                <img src="https://res.cloudinary.com/dxalkzy33/image/upload/v1758756799/samuel_gsweh3.jpg" alt="Samuel AMOU" class="object-cover w-full h-full">
+            </div>
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight text-white mb-2">
+                    Samuel AMOU
+                </h1>
+                <h2 id="developer-title" class="text-2xl md:text-4xl font-light text-gray-400"></h2>
+                <div class="mt-8 flex flex-col md:flex-row gap-4">
+                    <a href="#contact" class="inline-block px-8 py-3 text-sm font-semibold text-white bg-cyan-600 rounded-full hover:bg-cyan-700 transition-colors shadow-lg">
+                        Me Contacter
+                    </a>
+                    <a href="statics/cv-samuel-amou-developpeur-web.pdf" download class="inline-block px-8 py-3 text-sm font-semibold text-white bg-gray-700 rounded-full hover:bg-gray-600 transition-colors shadow-lg">
+                        Télécharger mon CV
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="min-h-screen flex items-center justify-center p-8 bg-gray-900 rounded-3xl m-4 shadow-2xl">
+        <div class="container mx-auto max-w-4xl text-center md:text-left">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8 text-center">À propos de moi</h2>
+            <div class="bg-gray-800 p-8 rounded-2xl shadow-lg">
+                <p class="text-lg text-gray-400 leading-relaxed mb-4">
+                    Développeur Backend spécialisé Python/Django | Concepteur de plateformes SaaS avec plus de 5 ans d'expérience en développement d'applications web. Expertise en Python/Django, FastAPI, LLM, JavaScript, et intégration d'API. Passionné par la création de solutions efficaces et performantes, avec un fort attrait pour les technologies backend et le développement d'applications robustes.
+                </p>
+                <p class="text-lg text-gray-400 leading-relaxed">
+                    Je suis un profil multi potentiel et entrepreneurial, capable de m'adapter rapidement pour bâtir des projets complexes. Mon background en marketing digital me donne une perspective unique pour comprendre les besoins utilisateurs et les enjeux business, ce qui me permet de concevoir des solutions à forte valeur ajoutée.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Experience Section -->
+    <section id="experience" class="min-h-screen flex items-center justify-center p-8">
+        <div class="container mx-auto max-w-5xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 text-center">Parcours professionnel</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- Experience 1: Negocy IA -->
+                <div class="card bg-gray-900 p-6 rounded-xl shadow-lg border border-gray-700" data-gsap-y="50" data-gsap-opacity="0">
+                    <h3 class="font-bold text-white text-xl mb-2">Développeur Fullstack / Negocy IA (Freelance)</h3>
+                    <p class="text-sm text-gray-400 mb-4">Juillet 2025 - Septembre 2025</p>
+                    <p class="text-base text-gray-400">
+                        Plateforme SaaS innovante exploitant l'intelligence artificielle pour les appels d'offres publics.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 text-sm mt-4 space-y-2">
+                        <li>Conception et implémentation de fonctionnalités d'IA avec architecture RAG.</li>
+                        <li>Développement d'un back-office complet et configuration de modèles d'IA.</li>
+                        <li>Traitement de documents multi-formats et génération de rapports.</li>
+                        <li>Interface utilisateur responsive.</li>
+                        <li>Déploiement sur serveur VPS et conformité RGPD.</li>
+                    </ul>
+                    <a href="https://negocy.eu/" target="_blank" class="text-cyan-400 hover:underline text-sm mt-4 inline-block">Voir le projet &rarr;</a>
+                </div>
+
+                <!-- Experience 2: Mystarto -->
+                <div class="card bg-gray-900 p-6 rounded-xl shadow-lg border border-gray-700" data-gsap-y="50" data-gsap-opacity="0">
+                    <h3 class="font-bold text-white text-xl mb-2">Développeur Back end / Mystarto (Freelance)</h3>
+                    <p class="text-sm text-gray-400 mb-4">Mars 2025 - Juillet 2025</p>
+                    <p class="text-base text-gray-400">
+                        Plateforme de mise en relation entre entreprises et commerciaux freelances.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 text-sm mt-4 space-y-2">
+                        <li>Développement d'APIs REST robustes pour la gestion de missions.</li>
+                        <li>Conception d'un système de matching intelligent.</li>
+                        <li>Intégration de workflows de paiement automatisés.</li>
+                        <li>Architecture évolutive avec Redis pour le caching.</li>
+                        <li>Déploiement et supervision continue des services.</li>
+                    </ul>
+                    <a href="https://mystarto.com/" target="_blank" class="text-cyan-400 hover:underline text-sm mt-4 inline-block">Voir le projet &rarr;</a>
+                </div>
+
+                <!-- Experience 3: Tooani -->
+                <div class="card bg-gray-900 p-6 rounded-xl shadow-lg border border-gray-700" data-gsap-y="50" data-gsap-opacity="0">
+                    <h3 class="font-bold text-white text-xl mb-2">Développeur Back end / Tooani (Freelance)</h3>
+                    <p class="text-sm text-gray-400 mb-4">Avril 2025 - Juillet 2025</p>
+                    <p class="text-base text-gray-400">
+                        Startup spécialisée en téléphonie Cloud pour l’Afrique.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 text-sm mt-4 space-y-2">
+                        <li>Développement d'une architecture back-end modulaire.</li>
+                        <li>Système d'import/export de fichiers Excel massifs.</li>
+                        <li>Intégration d'achat de numéros virtuels et de paiement en ligne.</li>
+                        <li>Conception d’un tableau de bord statistique.</li>
+                        <li>Développement d’un moteur Text-to-Speech (TTS) personnalisé.</li>
+                    </ul>
+                    <a href="https://tooani.com/" target="_blank" class="text-cyan-400 hover:underline text-sm mt-4 inline-block">Voir le projet &rarr;</a>
+                </div>
+
+                <!-- Experience 4: Betogether -->
+                <div class="card bg-gray-900 p-6 rounded-xl shadow-lg border border-gray-700" data-gsap-y="50" data-gsap-opacity="0">
+                    <h3 class="font-bold text-white text-xl mb-2">Développeur Back end / Betogether (CDI)</h3>
+                    <p class="text-sm text-gray-400 mb-4">Octobre 2024 – Juin 2025</p>
+                    <p class="text-base text-gray-400">
+                        Réseau social et plateforme publicitaire.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 text-sm mt-4 space-y-2">
+                        <li>Conception et développement d'APIs REST sécurisées.</li>
+                        <li>Optimisation des performances avec PostgreSQL et Redis.</li>
+                        <li>Mise en place d'une architecture modulaire et évolutive.</li>
+                        <li>Développement d'algorithmes de recommandation personnalisée.</li>
+                        <li>Déploiement et gestion des services back-end.</li>
+                    </ul>
+                    <a href="https://be-togethers.com/" target="_blank" class="text-cyan-400 hover:underline text-sm mt-4 inline-block">Voir le projet &rarr;</a>
+                </div>
+
+                <!-- Experience 5: Tout-Talent.com -->
+                <div class="card bg-gray-900 p-6 rounded-xl shadow-lg border border-gray-700" data-gsap-y="50" data-gsap-opacity="0">
+                    <h3 class="font-bold text-white text-xl mb-2">Développeur Fullstack / Tout-Talent.com</h3>
+                    <p class="text-sm text-gray-400 mb-4">Mai 2024 – Aujourd'hui</p>
+                    <p class="text-base text-gray-400">
+                        Plateforme de recrutement dédiée aux talents IT.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-400 text-sm mt-4 space-y-2">
+                        <li>Conception et développement du front-end et du back-end.</li>
+                        <li>Création de fonctionnalités de gestion des offres d'emploi.</li>
+                        <li>Conception d'un portail de profils talents avec filtrage avancé.</li>
+                        <li>Développement de l'algorithme de recommandation Matching intelligent.</li>
+                        <li>Intégration d'API de paiement et d'IA.</li>
+                    </ul>
+                    <a href="https://tout-talent.com/" target="_blank" class="text-cyan-400 hover:underline text-sm mt-4 inline-block">Voir le projet &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="min-h-screen flex items-center justify-center p-8 bg-gray-900 rounded-3xl m-4 shadow-2xl">
+        <div class="container mx-auto max-w-4xl text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12">Quelques chiffres clés</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Stat 1 -->
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-lg flex flex-col items-center card" data-gsap-y="50" data-gsap-opacity="0">
+                    <div class="text-5xl md:text-6xl font-bold text-gradient mb-2" id="stat-3">5</div>
+                    <p class="text-lg text-gray-400">Années d'expérience</p>
+                </div>
+                <!-- Stat 2 -->
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-lg flex flex-col items-center card" data-gsap-y="50" data-gsap-opacity="0">
+                    <div class="text-5xl md:text-6xl font-bold text-gradient mb-2" id="stat-2">10</div>
+                    <p class="text-lg text-gray-400">Projets réalisés</p>
+                </div>
+                <!-- Stat 3 -->
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-lg flex flex-col items-center card" data-gsap-y="50" data-gsap-opacity="0">
+                    <div class="text-5xl md:text-6xl font-bold text-gradient mb-2" id="stat-1">94</div>
+                    <p class="text-lg text-gray-400">Taux de satisfaction clients</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stacks Section -->
+    <section id="skills" class="min-h-screen flex items-center justify-center p-8">
+        <div class="container mx-auto max-w-5xl text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12">Stacks techniques</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center justify-center">
+                <!-- Python -->
+                <div class="flex flex-col items-center" data-gsap-y="50" data-gsap-opacity="0" data-gsap-delay="0.1">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python Logo" class="tech-logo w-16 h-16 mb-2">
+                    <span class="text-gray-400">Python</span>
+                </div>
+                <!-- Django -->
+                <div class="flex flex-col items-center" data-gsap-y="50" data-gsap-opacity="0" data-gsap-delay="0.2">
+                    <img src="https://res.cloudinary.com/dxalkzy33/image/upload/v1/Techskil_logos/file_type_django_icon_130645_stedco" alt="Django Logo" class="tech-logo w-16 h-16 mb-2">
+                    <span class="text-gray-400">Django</span>
+                </div>
+                <!-- FastAPI -->
+                <div class="flex flex-col items-center" data-gsap-y="50" data-gsap-opacity="0" data-gsap-delay="0.3">
+                    <img src="https://res.cloudinary.com/dxalkzy33/image/upload/v1/Techskil_logos/fastapi_logo_icon_248575_ufpx4v" alt="FastAPI Logo" class="tech-logo w-16 h-16 mb-2">
+                    <span class="text-gray-400">FastAPI</span>
+                </div>
+                <!-- JavaScript -->
+                <div class="flex flex-col items-center" data-gsap-y="50" data-gsap-opacity="0" data-gsap-delay="0.4">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Unofficial_JavaScript_logo_2.svg" alt="JavaScript Logo" class="tech-logo w-16 h-16 mb-2">
+                    <span class="text-gray-400">JavaScript</span>
+                </div>
+                <!-- HTML5 -->
+                <div class="flex flex-col items-center" data-gsap-y="50" data-gsap-opacity="0" data-gsap-delay="0.5">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg" alt="HTML5 Logo" class="tech-logo w-16 h-16 mb-2">
+                    <span class="text-gray-400">HTML5</span>
+                </div>
+                <!-- CSS3 -->
+                <div class="flex flex-col items-center" data-gsap-y="50" data-gsap-opacity="0" data-gsap-delay="0.6">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg" alt="CSS3 Logo" class="tech-logo w-16 h-16 mb-2">
+                    <span class="text-gray-400">CSS3</span>
+                </div>
+                <!-- PostgreSQL -->
+                <div class="flex flex-col items-center" data-gsap-y="50" data-gsap-opacity="0" data-gsap-delay="0.7">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Postgresql_elephant.svg" alt="PostgreSQL Logo" class="tech-logo w-16 h-16 mb-2">
+                    <span class="text-gray-400">PostgreSQL</span>
+                </div>
+                <!-- Git -->
+                <div class="flex flex-col items-center" data-gsap-y="50" data-gsap-opacity="0" data-gsap-delay="0.8">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Git-logo.svg" alt="Git Logo" class="tech-logo w-16 h-16 mb-2">
+                    <span class="text-gray-400">Git</span>
+                </div>
+                <!-- Docker -->
+                <div class="flex flex-col items-center" data-gsap-y="50" data-gsap-opacity="0" data-gsap-delay="0.9">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Docker_%28container_engine%29_logo.svg" alt="Docker Logo" class="tech-logo w-16 h-16 mb-2">
+                    <span class="text-gray-400">Docker</span>
+                </div>
+                <!-- Tailwind CSS -->
+                <div class="flex flex-col items-center" data-gsap-y="50" data-gsap-opacity="0" data-gsap-delay="1.0">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Tailwind_CSS_Logo.svg" alt="Tailwind CSS Logo" class="tech-logo w-16 h-16 mb-2">
+                    <span class="text-gray-400">Tailwind CSS</span>
+                </div>
+                <!-- Tailwind CSS -->
+                <div class="flex flex-col items-center" data-gsap-y="50" data-gsap-opacity="0" data-gsap-delay="1.0">
+                    <img src="https://res.cloudinary.com/dxalkzy33/image/upload/v1/Techskil_logos/mysql_original_wordmark_logo_icon_146417_v4vbsm" alt="MySql CSS Logo" class="tech-logo w-16 h-16 mb-2">
+                    <span class="text-gray-400">MySql</span>
+                </div>
+                <!-- Tailwind CSS -->
+                <div class="flex flex-col items-center" data-gsap-y="50" data-gsap-opacity="0" data-gsap-delay="1.0">
+                    <img src="https://res.cloudinary.com/dxalkzy33/image/upload/v1/Techskil_logos/redis_original_wordmark_logo_icon_146369_oj46qw" alt="MySql CSS Logo" class="tech-logo w-16 h-16 mb-2">
+                    <span class="text-gray-400">Redis</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="min-h-screen flex items-center justify-center p-8 bg-gray-900 rounded-3xl m-4 shadow-2xl">
+        <div class="container mx-auto max-w-5xl text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12">Projets réalisés</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="card bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-700" data-gsap-y="50" data-gsap-opacity="0">
+                    <h3 class="font-bold text-xl text-white mb-2">Spark Web Tech</h3>
+                    <p class="text-gray-400 mb-4 text-sm">
+                        Agence web personnelle spécialisée dans la création de sites internet sur mesure.
+                    </p>
+                    <a href="https://samy440.github.io/SamuelAMOU/" target="_blank" class="text-cyan-400 hover:underline">Voir le projet &rarr;</a>
+                </div>
+                <!-- Project 2 -->
+                <div class="card bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-700" data-gsap-y="50" data-gsap-opacity="0">
+                    <h3 class="font-bold text-xl text-white mb-2">Freepix-ai.com</h3>
+                    <p class="text-gray-400 mb-4 text-sm">
+                        Banque d'images générées par IA.
+                    </p>
+                    <a href="https://freepix-ai.com/" target="_blank" class="text-cyan-400 hover:underline">Voir le projet &rarr;</a>
+                </div>
+                <!-- Project 3 -->
+                <div class="card bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-700" data-gsap-y="50" data-gsap-opacity="0">
+                    <h3 class="font-bold text-xl text-white mb-2">Lokalis</h3>
+                    <p class="text-gray-400 mb-4 text-sm">
+                        Application de géolocalisation de téléphones.
+                    </p>
+                    <a href="#" class="text-cyan-400 hover:underline">Voir le projet &rarr;</a>
+                </div>
+                <!-- Project 4 -->
+                <div class="card bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-700" data-gsap-y="50" data-gsap-opacity="0">
+                    <h3 class="font-bold text-xl text-white mb-2">OTP CLOUD</h3>
+                    <p class="text-gray-400 mb-4 text-sm">
+                        Plateforme SaaS de gestion sécurisée des codes OTP.
+                    </p>
+                    <a href="#" class="text-cyan-400 hover:underline">Voir le projet &rarr;</a>
+                </div>
+                <!-- Project 5 -->
+                <div class="card bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-700" data-gsap-y="50" data-gsap-opacity="0">
+                    <h3 class="font-bold text-xl text-white mb-2">API RESTful E-Bookstore avec FastAPI</h3>
+                    <p class="text-gray-400 mb-4 text-sm">
+                        API backend complète pour une boutique d'e-books.
+                    </p>
+                    <a href="#" class="text-cyan-400 hover:underline">Voir le projet &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section id="contact" class="min-h-screen flex items-center justify-center p-8 text-center">
+        <div class="container mx-auto max-w-3xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Vous avez un projet ?</h2>
+            <p class="text-lg text-gray-400 mb-8">
+                Je suis ouvert et disponible pour tout type de contrat (CDI, CDD, Freelance) et pour collaborer sur des projets passionnants.
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                <a href="mailto:samuelamou536@gmail.com" class="inline-block px-8 py-3 text-sm font-semibold text-white bg-cyan-600 rounded-full hover:bg-cyan-700 transition-colors shadow-lg">
+                    Me Contacter
+                </a>
+                <a href="https://calendly.com/" target="_blank" class="inline-block px-8 py-3 text-sm font-semibold text-white bg-gray-700 rounded-full hover:bg-gray-600 transition-colors shadow-lg">
+                    Prendre rendez-vous
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 p-6 text-center text-gray-400 rounded-t-lg">
+        <div class="container mx-auto">
+            <p>&copy; 2024 Samuel AMOU. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // GSAP for animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Title animation
+        const titles = ["Développeur Backend", "Concepteur de plateformes SaaS", "Expert en Python/Django"];
+        let titleIndex = 0;
+        const titleElement = document.getElementById("developer-title");
+
+        function animateTitle() {
+            gsap.to(titleElement, {
+                opacity: 0,
+                duration: 0.5,
+                onComplete: () => {
+                    titleIndex = (titleIndex + 1) % titles.length;
+                    titleElement.textContent = titles[titleIndex];
+                    gsap.to(titleElement, { opacity: 1, duration: 0.5 });
+                }
+            });
+        }
+        setInterval(animateTitle, 3000);
+
+        // Card and item animations on scroll
+        gsap.utils.toArray("[data-gsap-y]").forEach(item => {
+            gsap.from(item, {
+                y: item.dataset.gsapY || 50,
+                opacity: item.dataset.gsapOpacity || 0,
+                duration: 1,
+                ease: "power2.out",
+                delay: item.dataset.gsapDelay || 0,
+                scrollTrigger: {
+                    trigger: item,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                }
+            });
+        });
+
+        // Stat animations
+        const stats = [
+            { id: "stat-1", value: 60, unit: "%" },
+            { id: "stat-2", value: 50, unit: "" },
+            { id: "stat-3", value: 1000, unit: "+" }
+        ];
+
+        stats.forEach(stat => {
+            const element = document.getElementById(stat.id);
+            gsap.from(element, {
+                innerText: 0,
+                duration: 2,
+                snap: "innerText",
+                ease: "power1.out",
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 80%",
+                },
+                onUpdate: function() {
+                    element.innerText = Math.floor(this.targets()[0].innerText) + stat.unit;
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const menuButton = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Hide mobile menu when a link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
